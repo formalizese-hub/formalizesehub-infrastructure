@@ -9,7 +9,7 @@
 --   * updated_at / updated_by    auditoría de la última edición
 --   * deleted_at / deleted_by    eliminación lógica (soft delete)
 --
--- Servicios: formalizesehub-auth / listar-contactos, listar-contacto-id,
+-- Servicios: formalizesehub-auth / listar-contactos (lista y detalle),
 --            actualizar-contacto, eliminar-contacto
 -- =============================================================================
 

@@ -2850,7 +2850,7 @@ Resources:
             - !Ref Subnet1Id
             - !Ref Subnet2Id
         - !Ref AWS::NoValue
-      Description: Lista los contactos de la landing (superadmin o allowlist)
+      Description: Lista contactos de la landing y detalle por id (superadmin o allowlist)
       Events:
         Api:
           Type: Api
@@ -2858,24 +2858,7 @@ Resources:
             RestApiId: !Ref FormalizeSEApi
             Path: /contactos
             Method: GET
-
-  ListarContactoIdFunction:
-    Type: AWS::Serverless::Function
-    Properties:
-      FunctionName: !Sub formalizese-auth-listar-contacto-id-${Environment}
-      CodeUri: ./placeholder/
-      Role: !GetAtt LambdaExecutionRole.Arn
-      VpcConfig: !If
-        - UseVpcCondition
-        - SecurityGroupIds:
-            - !Ref LambdaSecurityGroup
-          SubnetIds:
-            - !Ref Subnet1Id
-            - !Ref Subnet2Id
-        - !Ref AWS::NoValue
-      Description: Detalle de un contacto de la landing (superadmin o allowlist)
-      Events:
-        Api:
+        ApiPorId:
           Type: Api
           Properties:
             RestApiId: !Ref FormalizeSEApi
