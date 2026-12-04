@@ -196,7 +196,6 @@ for migration_file in $(find "$MIGRATIONS_DIR" -name "V*.sql" | sort); do
     
     # Capturar salida y error de psql
     MIGRATION_OUTPUT=$(psql -h "$DB_ENDPOINT" -p "$DB_PORT" -U "$DB_USER" -d "$DB_NAME" \
-        -v ON_ERROR_STOP=1 \
         -f "$migration_file" 2>&1)
     MIGRATION_EXIT_CODE=$?
     
