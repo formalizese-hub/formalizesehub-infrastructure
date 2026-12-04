@@ -21,9 +21,15 @@ NC='\033[0m'
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 MIGRATIONS_DIR="$SCRIPT_DIR/migrations"
 STACK_NAME="formalizese-hub"
+<<<<<<< HEAD
 AWS_PROFILE="${AWS_PROFILE:-prod}"
 AWS_REGION="${AWS_REGION:-us-east-2}"
 ENVIRONMENT="${1:-prod}"
+=======
+AWS_PROFILE="${AWS_PROFILE:-default}"
+AWS_REGION="${AWS_REGION:-us-east-2}"
+ENVIRONMENT="${1:-dev}"
+>>>>>>> f29b9d7ff177c872b2432ab5471ab57ca0831710
 
 # Validar ambiente
 if [[ ! "$ENVIRONMENT" =~ ^(dev|staging|prod)$ ]]; then
