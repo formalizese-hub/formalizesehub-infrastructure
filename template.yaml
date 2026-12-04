@@ -353,8 +353,16 @@ Resources:
                 Resource: !Sub arn:aws:secretsmanager:${AWS::Region}:${AWS::AccountId}:secret:formalizese/email-poller/gmail-credentials*
               - Effect: Allow
                 Action:
+                  - secretsmanager:DescribeSecret
+                Resource: !Sub arn:aws:secretsmanager:${AWS::Region}:${AWS::AccountId}:secret:formalizese/${Environment}/cert/*
+              - Effect: Allow
+                Action:
                   - lambda:InvokeFunction
                 Resource: !Sub arn:aws:lambda:${AWS::Region}:${AWS::AccountId}:function:formalizese-invoice-processing-${Environment}
+              - Effect: Allow
+                Action:
+                  - lambda:InvokeFunction
+                Resource: !Sub arn:aws:lambda:${AWS::Region}:${AWS::AccountId}:function:formalizese-generate-pdf-from-xml-${Environment}
 
   # ── API GATEWAY ──────────────────────────────────────────────────────────────
   # Un único API Gateway para todos los servicios.
@@ -371,6 +379,7 @@ Resources:
         - 'application/octet-stream'
         - 'multipart/form-data'
         - 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+        - 'text/plain'
       # Rate limiting: protege contra brute force y DDoS
       MethodSettings:
         - ResourcePath: "/*"
@@ -565,6 +574,12 @@ Resources:
             RestApiId: !Ref FormalizeSEApi
             Path: /descargas
             Method: GET
+        ReporteComprasProveedoresApi:
+          Type: Api
+          Properties:
+            RestApiId: !Ref FormalizeSEApi
+            Path: /reportes/compras/proveedores
+            Method: GET
 
   DetalleDescargaFunction:
     Type: AWS::Serverless::Function
@@ -661,6 +676,7 @@ Resources:
           REDISTRIBUCION_EMITIDAS_QUEUE_URL: !Ref RedistribucionEmitidasQueue
           CAUSACION_DETALLE_QUEUE_URL: !Ref CausacionDetalleQueue
           DIAN_SOAP_QUEUE_URL: !Ref DianSoapQueue
+          ENV: !Ref Environment
       Events:
         Api:
           Type: Api
@@ -2348,7 +2364,7 @@ Resources:
             - !Ref Subnet1Id
             - !Ref Subnet2Id
         - !Ref AWS::NoValue
-      Description: Genera archivo Excel TNS (tipo 1 + tipo 3) desde causación a detalle aprobada
+      Description: Genera archivo TXT Visual TNS (registros maestro y detalle) desde causación a detalle aprobada
       Timeout: 60
       MemorySize: 512
       Events:
@@ -2663,6 +2679,34 @@ Resources:
             Queue: !GetAtt DianSoapQueue.Arn
             BatchSize: 1
 
+  GeneratePdfFromXmlFunction:
+    Type: AWS::Serverless::Function
+    Metadata:
+      BuildMethod: makefile
+    Properties:
+      FunctionName: !Sub formalizese-generate-pdf-from-xml-${Environment}
+      CodeUri: ./placeholder-dian-soap/
+      Runtime: java21
+      Handler: co.formalizese.diansoap.GeneratePdfFromXmlHandler::handleRequest
+      Timeout: 60
+      MemorySize: 1024
+      Description: Genera el PDF de una factura a partir de un XML manual guardado en S3
+      VpcConfig:
+        SecurityGroupIds: []
+        SubnetIds: []
+      Policies:
+        - Version: '2012-10-17'
+          Statement:
+            - Effect: Allow
+              Action: s3:GetObject
+              Resource: !Sub "${InvoicesBucket.Arn}/clients/*/xmls/manual/*"
+            - Effect: Allow
+              Action: s3:PutObject
+              Resource: !Sub "${InvoicesBucket.Arn}/clients/*/pdfs/manual/*"
+      Environment:
+        Variables:
+          S3_BUCKET: !Ref InvoicesBucket
+
   InvoiceProcessingFunction:
     Type: AWS::Serverless::Function
     Properties:
@@ -2681,6 +2725,7 @@ Resources:
       Environment:
         Variables:
           S3_BUCKET_NAME: !Ref InvoicesBucket
+          PDF_GENERATOR_FUNCTION_NAME: !Sub formalizese-generate-pdf-from-xml-${Environment}
           REDISTRIBUCION_QUEUE_URL: !Ref RedistribucionProcessingQueue
           CAUSACION_DETALLE_QUEUE_URL: !Ref CausacionDetalleQueue
       Events:
