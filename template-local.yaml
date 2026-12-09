@@ -261,6 +261,55 @@ Resources:
             Path: /empresas/{id}
             Method: DELETE
 
+  # -- CENTROS DE COSTO --
+  ListarCentrosCostoFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ../formalizesehub-centros-costo/services/listar-centros-costo/dist/
+      Events:
+        Api:
+          Type: Api
+          Properties:
+            RestApiId: !Ref FormalizeSEApi
+            Path: /centros-costo
+            Method: GET
+
+  CrearCentroCostoFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ../formalizesehub-centros-costo/services/crear-centro-costo/dist/
+      Events:
+        Api:
+          Type: Api
+          Properties:
+            RestApiId: !Ref FormalizeSEApi
+            Path: /centros-costo
+            Method: POST
+
+  ActualizarCentroCostoFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ../formalizesehub-centros-costo/services/actualizar-centro-costo/dist/
+      Events:
+        Api:
+          Type: Api
+          Properties:
+            RestApiId: !Ref FormalizeSEApi
+            Path: /centros-costo/{id}
+            Method: PUT
+
+  EliminarCentroCostoFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ../formalizesehub-centros-costo/services/eliminar-centro-costo/dist/
+      Events:
+        Api:
+          Type: Api
+          Properties:
+            RestApiId: !Ref FormalizeSEApi
+            Path: /centros-costo/{id}
+            Method: DELETE
+
   # ── PROVEEDORES ───────────────────────────────────────────────────────────
   ListarProveedoresFunction:
     Type: AWS::Serverless::Function
