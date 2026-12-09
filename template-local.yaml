@@ -314,7 +314,7 @@ Resources:
   ListarAsignacionCentroCostoFunction:
     Type: AWS::Serverless::Function
     Properties:
-      CodeUri: ../formalizesehub-centros-costo/services/listar-asignacion-centro-costo/dist/
+      CodeUri: ../formalizesehub-centros-costo/services/listar-asignaciones-centro-costo/dist/
       Events:
         Api:
           Type: Api
