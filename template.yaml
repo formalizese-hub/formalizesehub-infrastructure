@@ -1350,7 +1350,7 @@ Resources:
   ListarAsignacionCentroCostoFunction:
     Type: AWS::Serverless::Function
     Properties:
-      FunctionName: !Sub formalizese-listar-asignacion-centro-costo-${Environment}
+      FunctionName: !Sub formalizese-listar-asignaciones-centro-costo-${Environment}
       CodeUri: ./placeholder/
       Role: !GetAtt LambdaExecutionRole.Arn
       VpcConfig: !If
