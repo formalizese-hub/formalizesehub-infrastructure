@@ -311,6 +311,50 @@ Resources:
             Method: DELETE
 
   # ── PROVEEDORES ───────────────────────────────────────────────────────────
+  ListarAsignacionCentroCostoFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ../formalizesehub-centros-costo/services/listar-asignacion-centro-costo/dist/
+      Events:
+        Api:
+          Type: Api
+          Properties:
+            RestApiId: !Ref FormalizeSEApi
+            Path: /centros-costo/asignaciones
+            Method: GET
+  CrearAsignacionCentroCostoFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ../formalizesehub-centros-costo/services/crear-asignacion-centro-costo/dist/
+      Events:
+        Api:
+          Type: Api
+          Properties:
+            RestApiId: !Ref FormalizeSEApi
+            Path: /centros-costo/asignaciones
+            Method: POST
+  ActualizarAsignacionCentroCostoFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ../formalizesehub-centros-costo/services/actualizar-asignacion-centro-costo/dist/
+      Events:
+        Api:
+          Type: Api
+          Properties:
+            RestApiId: !Ref FormalizeSEApi
+            Path: /centros-costo/asignaciones/{id}
+            Method: PUT
+  EliminarAsignacionCentroCostoFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ../formalizesehub-centros-costo/services/eliminar-asignacion-centro-costo/dist/
+      Events:
+        Api:
+          Type: Api
+          Properties:
+            RestApiId: !Ref FormalizeSEApi
+            Path: /centros-costo/asignaciones/{id}
+            Method: DELETE
   ListarProveedoresFunction:
     Type: AWS::Serverless::Function
     Properties:
