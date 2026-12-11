@@ -45,6 +45,7 @@ Thumbs.db
 !database/schema.sql
 !database/queries-ejemplo.sql
 !database/migrations/*.sql
+!database/rollback/*.sql
 database/run-migrations-local.sh
 
 # Database dumps binarios (pg_dump -Fc) — contienen datos reales, NUNCA commitear
