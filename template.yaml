@@ -1369,6 +1369,50 @@ Resources:
             RestApiId: !Ref FormalizeSEApi
             Path: /centros-costo/asignaciones
             Method: GET
+  ListarDireccionesProveedorFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub formalizese-listar-direcciones-proveedor-${Environment}
+      CodeUri: ./placeholder/
+      Role: !GetAtt LambdaExecutionRole.Arn
+      VpcConfig: !If
+        - UseVpcCondition
+        - SecurityGroupIds:
+            - !Ref LambdaSecurityGroup
+          SubnetIds:
+            - !Ref Subnet1Id
+            - !Ref Subnet2Id
+        - !Ref AWS::NoValue
+      Description: Lista las direcciones de entrega distintas de un proveedor con su asignación
+      Events:
+        Api:
+          Type: Api
+          Properties:
+            RestApiId: !Ref FormalizeSEApi
+            Path: /centros-costo/direcciones
+            Method: GET
+  ListarDireccionesPendientesFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub formalizese-listar-direcciones-pendientes-${Environment}
+      CodeUri: ./placeholder/
+      Role: !GetAtt LambdaExecutionRole.Arn
+      VpcConfig: !If
+        - UseVpcCondition
+        - SecurityGroupIds:
+            - !Ref LambdaSecurityGroup
+          SubnetIds:
+            - !Ref Subnet1Id
+            - !Ref Subnet2Id
+        - !Ref AWS::NoValue
+      Description: Cuenta las direcciones de entrega pendientes por proveedor
+      Events:
+        Api:
+          Type: Api
+          Properties:
+            RestApiId: !Ref FormalizeSEApi
+            Path: /centros-costo/direcciones/pendientes
+            Method: GET
   CrearAsignacionCentroCostoFunction:
     Type: AWS::Serverless::Function
     Properties:
