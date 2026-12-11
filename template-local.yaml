@@ -322,28 +322,6 @@ Resources:
             RestApiId: !Ref FormalizeSEApi
             Path: /centros-costo/asignaciones
             Method: GET
-  ListarDireccionesProveedorFunction:
-    Type: AWS::Serverless::Function
-    Properties:
-      CodeUri: ../formalizesehub-centros-costo/services/listar-direcciones-proveedor/dist/
-      Events:
-        Api:
-          Type: Api
-          Properties:
-            RestApiId: !Ref FormalizeSEApi
-            Path: /centros-costo/direcciones
-            Method: GET
-  ListarDireccionesPendientesFunction:
-    Type: AWS::Serverless::Function
-    Properties:
-      CodeUri: ../formalizesehub-centros-costo/services/listar-direcciones-pendientes/dist/
-      Events:
-        Api:
-          Type: Api
-          Properties:
-            RestApiId: !Ref FormalizeSEApi
-            Path: /centros-costo/direcciones/pendientes
-            Method: GET
   CrearAsignacionCentroCostoFunction:
     Type: AWS::Serverless::Function
     Properties:
