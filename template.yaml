@@ -2734,6 +2734,9 @@ Resources:
         - !Ref AWS::NoValue
       Description: Evalúa retención grupal (proveedor+fecha) y persiste resultado en facturas
       Timeout: 30
+      Environment:
+        Variables:
+          AUTO_CAUSACION_QUEUE_URL: !Ref CausacionDetalleQueue
       Events:
         ValidarGrupo:
           Type: Api
