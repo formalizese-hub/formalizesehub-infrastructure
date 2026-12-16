@@ -69,12 +69,20 @@ CREATE TRIGGER trg_organizacion_planes_periodo
 -- No se conoce el momento exacto de activación: se toma la primera recarga
 -- (el crédito inicial se crea al asignar el plan) y, si no hay, la creación
 -- de la organización.
+-- Nunca antes del corte del cobro (2026-09-01, V72): las facturas anteriores
+-- se marcaron cobradas sin descontar documentos, así que no son consumo del
+-- plan. Esta es la única vez que se usa esa fecha; desde aquí, los planes
+-- nuevos toman la fecha real de asignación (trigger) y no hay fecha fija en
+-- el código.
 INSERT INTO organizacion_planes (organizacion_id, plan_id, fecha_inicio)
 SELECT o.id,
        o.plan_id,
-       COALESCE(
-           (SELECT MIN(c.created_at) FROM organizacion_creditos c WHERE c.organizacion_id = o.id),
-           o.created_at
+       GREATEST(
+           COALESCE(
+               (SELECT MIN(c.created_at) FROM organizacion_creditos c WHERE c.organizacion_id = o.id),
+               o.created_at
+           ),
+           TIMESTAMPTZ '2026-09-01 00:00:00-05'
        )
 FROM organizaciones o
 WHERE o.plan_id IS NOT NULL
