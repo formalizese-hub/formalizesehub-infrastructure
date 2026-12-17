@@ -65,4 +65,22 @@ CREATE TRIGGER trg_organizacion_planes_periodo
     AFTER INSERT OR UPDATE OF plan_id ON organizaciones
     FOR EACH ROW EXECUTE FUNCTION fn_organizacion_planes_periodo();
 
+-- ─── Backfill: periodo vigente de las organizaciones que ya tienen plan ──────
+-- No se conoce el momento exacto de activación: se toma la primera recarga
+-- (el crédito inicial se crea al asignar el plan) y, si no hay, la creación
+-- de la organización.
+INSERT INTO organizacion_planes (organizacion_id, plan_id, fecha_inicio)
+SELECT o.id,
+       o.plan_id,
+       COALESCE(
+           (SELECT MIN(c.created_at) FROM organizacion_creditos c WHERE c.organizacion_id = o.id),
+           o.created_at
+       )
+FROM organizaciones o
+WHERE o.plan_id IS NOT NULL
+  AND o.deleted_at IS NULL
+  AND NOT EXISTS (
+      SELECT 1 FROM organizacion_planes p WHERE p.organizacion_id = o.id AND p.fecha_fin IS NULL
+  );
+
 COMMIT;
