@@ -2889,6 +2889,29 @@ Resources:
             RestApiId: !Ref FormalizeSEApi
             Path: /reset-proceso
             Method: POST
+  ReporteGastosCostosFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub formalizese-reporte-gastos-costos-${Environment}
+      CodeUri: ./placeholder/
+      Role: !GetAtt LambdaExecutionRole.Arn
+      VpcConfig: !If
+        - UseVpcCondition
+        - SecurityGroupIds:
+            - !Ref LambdaSecurityGroup
+          SubnetIds:
+            - !Ref Subnet1Id
+            - !Ref Subnet2Id
+        - !Ref AWS::NoValue
+      Description: Dashboard - valor neto de gastos y costos (cuentas 5, 6 y 7) por nivel de cuenta PUC y periodo
+      Timeout: 30
+      Events:
+        Api:
+          Type: Api
+          Properties:
+            RestApiId: !Ref FormalizeSEApi
+            Path: /reportes/gastos-costos
+            Method: GET
 
   # ── LAMBDAS: PROCESAMIENTO DE FACTURAS ─────────────────────────────────────
   # Flujo actual (Gmail):
