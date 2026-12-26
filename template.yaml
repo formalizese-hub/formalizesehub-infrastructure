@@ -1809,6 +1809,34 @@ Resources:
             RestApiId: !Ref FormalizeSEApi
             Path: /retenciones/{id}
             Method: DELETE
+  UvtAnualFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub formalizese-uvt-anual-${Environment}
+      CodeUri: ./placeholder/
+      Role: !GetAtt LambdaExecutionRole.Arn
+      VpcConfig: !If
+        - UseVpcCondition
+        - SecurityGroupIds:
+            - !Ref LambdaSecurityGroup
+          SubnetIds:
+            - !Ref Subnet1Id
+            - !Ref Subnet2Id
+        - !Ref AWS::NoValue
+      Description: Consulta (GET) y guarda (PUT, contador o superior) el valor UVT por año de la organización
+      Events:
+        Listar:
+          Type: Api
+          Properties:
+            RestApiId: !Ref FormalizeSEApi
+            Path: /uvt
+            Method: GET
+        Guardar:
+          Type: Api
+          Properties:
+            RestApiId: !Ref FormalizeSEApi
+            Path: /uvt/{anio}
+            Method: PUT
 
 
  # ── LAMBDAS:  COMPROBANTES SIIGO ────────────────────────────────────────────────
