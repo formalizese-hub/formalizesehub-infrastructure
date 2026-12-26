@@ -1,4 +1,4 @@
--- V110: Valor de la UVT por año y por organización
+-- V111: Valor de la UVT por año y por organización
 -- La UVT cambia cada año y las retenciones deben calcularse con la UVT del año de la
 -- factura (fecha_emision). Cada organización registra sus valores desde
 -- Configuración Contable → Valor UVT. Reemplaza la lectura del parámetro único
